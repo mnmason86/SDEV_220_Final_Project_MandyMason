@@ -43,4 +43,4 @@ I am responsible for all project areas, including system design, Python implemen
 
 ## Class Diagram
 
-![Inventory App Class Diagram](class_diag_image.png)
+![Inventory App Class Diagram](project_resources/class_diag_image.png)
