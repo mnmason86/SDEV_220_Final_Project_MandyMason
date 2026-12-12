@@ -118,4 +118,45 @@ def inventory_in_percentage_range(lower_percent, upper_percent):
 
     # Convert values such as floats or strings to Decimal for predictable
     # percentage arithmetic.
+    lower = Decimal(str(lower_percent))
+    upper = Decimal(str(upper_percent))
 
+    # Require a valid, ordered range between 0% and 100%.
+    if not (Decimal("0") <= lower <= upper <= Decimal("1")):
+        raise ValueError(
+            "Percentages must satisfy 0 <= lower <= upper <= 1."
+        )
+
+    # Build a queryset and calculate each product's integer quantity bounds
+    # in the database.
+    return (
+        Inventory.objects
+        .select_related("product")
+        .annotate(
+            # Minimum qualifying stock: round the percentage quantity up.
+            lower_bound=Ceil(
+                ExpressionWrapper(
+                    F("product__max_quantity") * Value(lower),
+                    output_field=models.DecimalField(
+                        max_digits=12,
+                        decimal_places=4,
+                    ),
+                )
+            ),
+            # Maximum qualifying stock: round the percentage quantity down.
+            upper_bound=Floor(
+                ExpressionWrapper(
+                    F("product__max_quantity") * Value(upper),
+                    output_field=models.DecimalField(
+                        max_digits=12,
+                        decimal_places=4,
+                    ),
+                )
+            ),
+        )
+        # Keep inventory rows whose quantity falls within the calculated band.
+        .filter(
+            quantity_on_hand__gte=F("lower_bound"),
+            quantity_on_hand__lte=F("upper_bound"),
+        )
+    )
