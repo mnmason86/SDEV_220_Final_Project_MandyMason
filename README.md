@@ -45,6 +45,10 @@ I will organize the work into epics: requirements, interface design, implementat
 - **GitHub repository:** [SDEV 220 Final Project](https://github.com/mnmason86/SDEV_220_Final_Project_MandyMason)
 - **Lucid Spark board:** [Project Kanban Board](https://lucid.app/lucidspark/ef94bf75-80ad-4947-aedb-24e24f133232/edit?invitationId=inv_308a416a-5534-4721-bf72-36579e7cc975&page=0_0%23)
 
+### Wireframe, Specifics Planning, and Database Schema
+
+All of these elements can be found in the Lucid Spark board linked above
+
 ### Project Ownership and Responsibilities
 
 I am responsible for all areas of the project, including system design, Python implementation, testing, the class diagram, and the final report.
