@@ -1,0 +1,34 @@
+name,category_code,max_quantity,quantity_on_hand
+Monopoly,BDG,10,4
+Cat Earth,BDG,10,8
+Clank,BDG,10,2
+Flamecraft,BDG,10,9
+Azul,BDG,10,6
+Basic Deck,CDG,10,3
+UNO,CDG,10,7
+Cards Against Humanity,CDG,10,5
+Phase 10,CDG,10,1
+Yahtzee,OTG,10,8
+Farkle,OTG,10,4
+Liar's Dice,OTG,10,9
+Digging for Dinos,OTG,10,2
+Starry Night,PUZ,5,3
+Coca-Cola Mural,PUZ,5,1
+Bookstore Cats,PUZ,5,4
+Sea Creatures,PUZ,5,2
+Warhammer,MIN,50,17
+D&D,MIN,50,42
+Gundam,MIN,50,29
+Red,PNT,20,6
+Orange,PNT,20,14
+Yellow,PNT,20,3
+Green,PNT,20,18
+Blue,PNT,20,11
+Purple,PNT,20,8
+Black,PNT,20,16
+White,PNT,20,5
+Brown,PNT,20,12
+Brushes,PAC,15,9
+Pallettes,PAC,15,3
+Thinner,PAC,15,12
+Storage,PAC,15,6

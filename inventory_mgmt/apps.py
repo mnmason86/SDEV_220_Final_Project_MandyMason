@@ -1,3 +1,6 @@
+# inventory_mgmt/apps.py
+# Configures the inventory_mgmt Django application.
+
 from django.apps import AppConfig
 
 

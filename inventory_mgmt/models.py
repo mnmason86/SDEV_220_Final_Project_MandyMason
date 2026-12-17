@@ -1,3 +1,6 @@
+# inventory_mgmt/models.py
+# Defines the database models and generated identifiers used by the application.
+
 import secrets
 from decimal import Decimal, ROUND_CEILING
 
@@ -160,7 +163,7 @@ class TransactionItem(models.Model):
             ),
             # Require each line to have a quantity greater than zero.
             models.CheckConstraint(
-                condition=models.Q(quantity__gt=0),
+                check=models.Q(quantity__gt=0),
                 name="transaction_item_quantity_gt_zero",
             ),
         ]

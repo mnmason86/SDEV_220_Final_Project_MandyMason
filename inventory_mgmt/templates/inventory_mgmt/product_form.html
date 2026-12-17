@@ -1,0 +1,213 @@
+{% extends "inventory_mgmt/base.html" %}
+<!-- Product form template: creates or updates product details and thresholds. -->
+
+{% block title %}
+  {% if product %}Update Product{% else %}Add Product{% endif %} | Inventory Management
+{% endblock %}
+
+{% block content %}
+<section class="page-title">
+  <h1>{% if product %}Update Product{% else %}Add Product{% endif %}</h1>
+  <a class="button-link" href="{% url 'inventory_list' %}">Back to inventory</a>
+</section>
+
+{% if messages %}
+  <div class="messages" aria-live="polite">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<section class="panel">
+  {% if product %}
+    <h2>Edit {{ product.name }} <span class="muted">({{ product.product_id }})</span></h2>
+    <form method="post" action="{% url 'update_product' product.product_id %}">
+  {% else %}
+    <h2>New product</h2>
+    <form method="post" action="{% url 'add_product' %}">
+  {% endif %}
+      {% csrf_token %}
+
+      <div class="fields">
+        <div class="field">
+          <label for="name">Product name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            maxlength="100"
+            value="{{ product.name|default:'' }}"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="category_code">Category</label>
+          <select id="category_code" name="category_code" required>
+            <option value="">Choose a category</option>
+            {% for value, label in categories %}
+              <option value="{{ value }}"
+                {% if product and product.category_code == value %}selected{% endif %}>
+                {{ label }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="max_quantity">Maximum quantity</label>
+          <input
+            id="max_quantity"
+            name="max_quantity"
+            type="number"
+            min="1"
+            step="1"
+            value="{{ product.max_quantity|default:'' }}"
+            required
+          >
+        </div>
+
+        <div class="field">
+            <label for="reorder_threshold_percent">Reorder threshold (%)</label>
+            <input
+                id="reorder_threshold_percent"
+                name="reorder_threshold_percent"
+                type="number"
+                min="0"
+                max="100"
+                step="0.01"
+                value="{{ reorder_threshold_form_value|default:'25' }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="low_stock_threshold_percent">Low-stock threshold (%)</label>
+            <input
+                id="low_stock_threshold_percent"
+                name="low_stock_threshold_percent"
+                type="number"
+                min="0"
+                max="100"
+                step="0.01"
+                value="{{ low_stock_threshold_form_value|default:'10' }}"
+                required
+            >
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">
+          {% if product %}Save changes{% else %}Add product{% endif %}
+        </button>
+      </div>
+    </form>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+
+  .page-title h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #c9d1d5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px #21313a12;
+  }
+
+  .panel h2 {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+  }
+
+  .muted {
+    color: #68757b;
+    font-size: 0.9rem;
+    font-weight: normal;
+  }
+
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    flex: 1 1 220px;
+  }
+
+  .field label {
+    color: #526168;
+    font-size: 0.9rem;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    font: inherit;
+    border: 1px solid #b9c3c8;
+    border-radius: 7px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .form-actions {
+    margin-top: 18px;
+  }
+
+  .btn,
+  .button-link {
+    display: inline-block;
+    font: inherit;
+    border: 1px solid #c5ccd0;
+    border-radius: 999px;
+    padding: 9px 14px;
+    background: #fff19a;
+    color: #263238;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button-link {
+    background: #fff;
+  }
+
+  .messages {
+    margin-bottom: 14px;
+  }
+
+  .message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #e8f4ff;
+    margin: 6px 0;
+  }
+
+  .message.error {
+    background: #ffe6e6;
+  }
+
+  .message.success {
+    background: #d9f5df;
+  }
+</style>
+{% endblock %}

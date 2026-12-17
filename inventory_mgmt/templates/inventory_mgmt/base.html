@@ -1,26 +1,182 @@
-{% load static %}
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Game Preserve Inventory Management</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext">
-        <link rel="stylesheet" href="{% static 'css/inventory_mgmt.css' %}">
-    </head>
-    <body>
-        <header class="page-header">
-            <div class="container">
-                <h1><a href="/">Game Preserve Inventory Management</a></h1>
-            </div>
-        </header>
-        <main class="content container">
-            <div class="row">
-                <div class="col">
-                    {% block content %}
-                    {% endblock %}
-                </div>
-            </div>
-        </main>
-    </body>
+<!doctype html>
+<!-- Shared layout for all inventory-management pages. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Inventory Management{% endblock %}</title>
 
+  <style>
+    /* Theme variables and shared page layout. */
+    :root {
+      --ink: #263238;
+      --muted: #68757b;
+      --line: #c9d1d5;
+      --paper: #fff;
+      --canvas: #eef1f2;
+      --green: #baf0c6;
+      --yellow: #fff19a;
+      --shadow: 0 8px 24px #21313a12;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .site-header {
+      min-height: 64px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px max(20px, calc((100vw - 1180px) / 2));
+    }
+
+    .brand {
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: #26857c;
+    }
+
+    .current-time {
+      background: var(--green);
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    .layout {
+      max-width: 1180px;
+      margin: 24px auto;
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 22px;
+      padding: 0 18px;
+    }
+
+    .sidebar,
+    main {
+      min-width: 0;
+    }
+
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar h2 {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .site-nav a {
+      border: 1px solid #c5ccd0;
+      background: #fff;
+      border-radius: 999px;
+      padding: 9px 13px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus {
+      background: var(--yellow);
+    }
+
+    main {
+      min-height: 70vh;
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 18px;
+      border-top: 1px solid var(--line);
+      margin-top: 25px;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .site-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}">Inventory <span>Management</span></a>
+    <div class="current-time" id="current-time">Date · Time</div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Site Menu</h2>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'inventory_list' %}">Inventory</a>
+        <a href="{% url 'transaction_list' %}">Transactions</a>
+        <a href="{% url 'record_transaction' %}">Record Transaction</a>
+        <a href="{% url 'add_product' %}">Add Product</a>
+      </nav>
+    </aside>
+
+    <main>
+      {% block content %}{% endblock %}
+
+      <footer class="site-footer">
+        Copyright 2026 · Mandy Mason
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function updateClock() {
+      const clock = document.getElementById("current-time");
+      clock.textContent = new Intl.DateTimeFormat("en-US", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date());
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+</body>
 </html>

@@ -1,0 +1,177 @@
+{% extends "inventory_mgmt/base.html" %}
+<!-- Transaction form template: records a purchase or sale for one product. -->
+
+{% block title %}Record Transaction | Inventory Management{% endblock %}
+
+{% block content %}
+<section class="page-title">
+  <h1>Record Transaction</h1>
+  <a class="button-link" href="{% url 'transaction_list' %}">View transactions</a>
+</section>
+
+{% if messages %}
+  <div class="messages" aria-live="polite">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<section class="panel">
+  <h2>Record transaction form</h2>
+
+  <form method="post" action="{% url 'record_transaction' %}">
+    {% csrf_token %}
+
+    <div class="fields">
+      <div class="field">
+        <label for="transaction_type">Transaction type</label>
+        <select id="transaction_type" name="transaction_type" required>
+          <option value="">Choose purchase or sale</option>
+          {% for value, label in transaction_types %}
+            <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="product">Product</label>
+        <select id="product" name="product" required>
+          <option value="">Choose a product</option>
+          {% for product in products %}
+            <option value="{{ product.pk }}">
+              {{ product.product_id }} — {{ product.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="quantity">Quantity</label>
+        <input
+          id="quantity"
+          name="quantity"
+          type="number"
+          min="1"
+          step="1"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="transaction_date">Transaction date</label>
+        <input
+          id="transaction_date"
+          name="transaction_date"
+          type="date"
+          value="{% now 'Y-m-d' %}"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Record transaction</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+
+  .page-title h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #c9d1d5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px #21313a12;
+  }
+
+  .panel h2 {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+  }
+
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .field {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    flex: 1 1 200px;
+  }
+
+  .field label {
+    color: #526168;
+    font-size: 0.9rem;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    font: inherit;
+    border: 1px solid #b9c3c8;
+    border-radius: 7px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .form-actions {
+    margin-top: 18px;
+  }
+
+  .btn,
+  .button-link {
+    display: inline-block;
+    font: inherit;
+    border: 1px solid #c5ccd0;
+    border-radius: 999px;
+    padding: 9px 14px;
+    background: #fff19a;
+    color: #263238;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button-link {
+    background: #fff;
+  }
+
+  .messages {
+    margin-bottom: 14px;
+  }
+
+  .message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #e8f4ff;
+    margin: 6px 0;
+  }
+
+  .message.error {
+    background: #ffe6e6;
+  }
+
+  .message.success {
+    background: #d9f5df;
+  }
+</style>
+{% endblock %}

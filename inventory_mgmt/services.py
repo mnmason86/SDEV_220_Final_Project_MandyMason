@@ -1,3 +1,6 @@
+# inventory_mgmt/services.py
+# Contains transaction processing and inventory-query service functions.
+
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError

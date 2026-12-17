@@ -1,0 +1,188 @@
+{% extends "inventory_mgmt/base.html" %}
+<!-- Transaction template: lists sales and purchases by transaction line. -->
+
+{% block title %}Transactions | Inventory Management{% endblock %}
+
+{% block content %}
+<section class="page-title">
+  <h1>Transactions</h1>
+  <a class="btn" href="{% url 'record_transaction' %}">Record new transaction</a>
+</section>
+
+{% if messages %}
+  <div class="messages" aria-live="polite">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<section class="panel">
+  <h2>Sales</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Transaction ID</th>
+          <th scope="col">Date</th>
+          <th scope="col">Product ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for transaction in sales %}
+          {% for item in transaction.items.all %}
+            <tr>
+              <td>{{ transaction.transaction_id }}</td>
+              <td>{{ transaction.transaction_date|date:"m/d/Y" }}</td>
+              <td>{{ item.product.product_id }}</td>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.quantity }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5" class="empty">This sale has no items.</td>
+            </tr>
+          {% endfor %}
+        {% empty %}
+          <tr>
+            <td colspan="5" class="empty">No sales have been recorded.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Purchases</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Transaction ID</th>
+          <th scope="col">Date</th>
+          <th scope="col">Product ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for transaction in purchases %}
+          {% for item in transaction.items.all %}
+            <tr>
+              <td>{{ transaction.transaction_id }}</td>
+              <td>{{ transaction.transaction_date|date:"m/d/Y" }}</td>
+              <td>{{ item.product.product_id }}</td>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.quantity }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5" class="empty">This purchase has no items.</td>
+            </tr>
+          {% endfor %}
+        {% empty %}
+          <tr>
+            <td colspan="5" class="empty">No purchases have been recorded.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_css%}
+<style>
+  .page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+
+  .page-title h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #c9d1d5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px #21313a12;
+  }
+
+  .panel h2 {
+    margin: 0 0 14px;
+    font-size: 1.05rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    text-align: left;
+    border: 1px solid #cbd2d5;
+    padding: 9px 10px;
+  }
+
+  th {
+    background: #f5f7f7;
+    font-size: 0.85rem;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #effff1;
+  }
+
+  .empty {
+    color: #68757b;
+    padding: 18px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1px solid #c5ccd0;
+    border-radius: 999px;
+    background: #fff19a;
+    color: #263238;
+    text-decoration: none;
+  }
+
+  .messages {
+    margin-bottom: 14px;
+  }
+
+  .message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #e8f4ff;
+    margin: 6px 0;
+  }
+
+  .message.error {
+    background: #ffe6e6;
+  }
+
+  .message.success {
+    background: #d9f5df;
+  }
+</style>
+{% endblock %}

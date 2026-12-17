@@ -1,0 +1,166 @@
+{% extends "inventory_mgmt/base.html" %}
+<!-- Inventory template: provides search, range filtering, status badges, and actions. -->
+
+{% block title %}Inventory | Inventory Management{% endblock %}
+
+{% block content %}
+<section class="page-title">
+  <h1>Inventory</h1>
+  <a class="btn" href="{% url 'record_transaction' %}">Record transaction</a>
+</section>
+
+{% if messages %}
+  <div class="messages" aria-live="polite">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<section class="panel">
+  <h2>Search and filter inventory</h2>
+
+  <form method="get" action="{% url 'inventory_list' %}" class="toolbar">
+    <label for="q">Product name, category, or product ID</label>
+    <input
+      id="q"
+      type="search"
+      name="q"
+      value="{{ search_query }}"
+      placeholder="e.g. board game or BDG4821"
+    >
+
+    <label for="range">Quantity as % of max</label>
+    <select id="range" name="range">
+      <option value="">All ranges</option>
+      <option value="0,0.1" {% if selected_range == "0,0.1" %}selected{% endif %}>0–10%</option>
+      <option value="0.1,0.25" {% if selected_range == "0.1,0.25" %}selected{% endif %}>10–25%</option>
+      <option value="0.25,0.4" {% if selected_range == "0.25,0.4" %}selected{% endif %}>25–40%</option>
+      <option value="0.4,0.8" {% if selected_range == "0.4,0.8" %}selected{% endif %}>40–80%</option>
+      <option value="0.8,1" {% if selected_range == "0.8,1" %}selected{% endif %}>80–100%</option>
+    </select>
+
+    <button class="btn" type="submit">Apply filters</button>
+    <a class="button-link" href="{% url 'inventory_list' %}">Clear</a>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Inventory items</h2>
+
+  {% if inventory %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Status</th>
+            <th scope="col">Product ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Qty in stock</th>
+            <th scope="col">Max qty</th>
+            <th scope="col">Reorder at</th>
+            <th scope="col">Low stock at</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in inventory %}
+            <tr>
+              <td>
+                {% if item.is_low_stock %}
+                  <span class="badge low">Low stock</span>
+                {% endif %}
+                {% if item.needs_reorder %}
+                  <span class="badge reorder">Reorder</span>
+                {% endif %}
+                {% if not item.is_low_stock and not item.needs_reorder %}
+                  <span class="badge ok">In stock</span>
+                {% endif %}
+              </td>
+              <td>{{ item.product.product_id }}</td>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.product.get_category_code_display }}</td>
+              <td>{{ item.quantity_on_hand }}</td>
+              <td>{{ item.product.max_quantity }}</td>
+              <td>{{ item.product.reorder_threshold_quantity }}</td>
+              <td>{{ item.product.low_stock_threshold_quantity }}</td>
+              <td class="actions">
+                <a href="{% url 'update_product' item.product.product_id %}">Edit</a>
+                <a href="{% url 'delete_product' item.product.product_id %}">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No inventory items match your search or range.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+
+  .page-title h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #c9d1d5;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px #21313a12;
+  }
+
+  .panel h2 {
+    margin: 0 0 14px;
+    font-size: 1.05rem;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    font: inherit;
+    border: 1px solid #b9c3c8;
+    border-radius: 7px;
+    padding: 10px;
+    background: #fff;
+  }
+
+  .toolbar input {
+    flex: 1;
+    min-width: 190px;
+  }
+
+  .btn,
+  .button-link {
+    display: inline-block;
+    font: inherit;
+    border: 1px solid #c5ccd0;
+    border-radius: 999px;
+    padding: 9px 14px;
+    background: #fff19a;
+    color: #263238;
+    text-decoration: none;
+  }
+</style>
+{% endblock %}%
+
