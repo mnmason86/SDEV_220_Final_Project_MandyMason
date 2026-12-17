@@ -1,44 +1,54 @@
-# SDEV_220_Final_Project_MandyMason
+# SDEV 220 Final Project: Mandy Mason
 
 ## Project Proposal
 
-#### Idea:
-Inventory and reorder assistant
+### Project Idea
 
-#### Company or Org:
+An inventory and reorder assistant.
+
+### Company or Organization
+
 The Game Preserve (Indianapolis)
 
-#### What the System Does:
-Track products, quantities, and transactions, flag low stock, and record stock changes.
+### What the System Does
 
-#### Possible Features:
-•	Add, edit, and remove products.
-•	Record incoming or outgoing stock.
-•	Search or filter the inventory.
-•	Flag products for reorder below a chosen threshold.
-•	Display a low-stock report.
-#### Possible classes:
-•	Product — stores a product’s name, ID, price, quantity, and reorder level.
-•	Inventory — holds and manages products.
-•	Transaction — records stock being added or removed.
-•	InventoryApp — manages the graphical interface and user actions.
-#### A description of the workflow management plan
-I will manage the project independently using a Lucid Spark* board with columns: To Do, In Progress, Testing, and Done.
-I will break the work into epics: requirements, interface design, implementation, testing, and documentation. 
-I will commit progress regularly to GitHub and make the repository accessible to the instructor. 
+The system tracks products, quantities, and transactions. It flags low-stock products and records stock changes.
 
-#### The URL to your GitHub repository (ensure permissions allow instructor access):
+### Planned Features
 
-https://github.com/mnmason86/SDEV_220_Final_Project_MandyMason 
+- Add, edit, and remove products.
+- Record incoming and outgoing stock.
+- Search and filter inventory.
+- Flag products for reorder when stock falls below a chosen threshold.
+- Display a low-stock report.
 
+### Possible Classes
 
-#### The URL to your Trello / Kanban Board:
+- **Product** — Stores product information, such as its name, ID, price, quantity, and reorder level.
+- **Inventory** — Holds and manages products.
+- **Transaction** — Records stock being added or removed.
+- **InventoryApp** — Manages the graphical interface and user actions.
 
-https://lucid.app/lucidspark/ef94bf75-80ad-4947-aedb-24e24f133232/edit?invitationId=inv_308a416a-5534-4721-bf72-36579e7cc975&page=0_0#
+### Workflow Management Plan
 
-#### A summary of your project ownership and workflow areas:
+I will manage the project independently using a Lucid Spark board with the following columns:
 
-I am responsible for all project areas, including system design, Python implementation, testing, the class diagram, and the final report.
+- To Do
+- In Progress
+- Testing
+- Done
+
+I will organize the work into epics: requirements, interface design, implementation, testing, and documentation. I will commit progress regularly to GitHub and make the repository accessible to the instructor.
+
+### Project Links
+
+- **GitHub repository:** [SDEV 220 Final Project](https://github.com/mnmason86/SDEV_220_Final_Project_MandyMason)
+- **Lucid Spark board:** [Project Kanban Board](https://lucid.app/lucidspark/ef94bf75-80ad-4947-aedb-24e24f133232/edit?invitationId=inv_308a416a-5534-4721-bf72-36579e7cc975&page=0_0%23)
+
+### Project Ownership and Responsibilities
+
+I am responsible for all areas of the project, including system design, Python implementation, testing, the class diagram, and the final report.
+
 
 
 ## Class Diagram
