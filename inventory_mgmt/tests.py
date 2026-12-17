@@ -1,9 +1,11 @@
 # inventory_mgmt/tests.py
 
 from datetime import date
+from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.test import TestCase
+from django.urls import reverse
 
 from .models import Inventory, Product, Transaction, TransactionItem
 from .services import record_transaction
@@ -57,6 +59,53 @@ class InventoryModelTests(TestCase):
         self.inventory.quantity_on_hand = 4
         self.assertFalse(self.inventory.is_low_stock)
         self.assertTrue(self.inventory.needs_reorder)
+
+
+class ProductViewTests(TestCase):
+    def test_add_product_creates_product_and_inventory(self):
+        # Submit the add-product form with custom stock thresholds.
+        response = self.client.post(
+            reverse("add_product"),
+            {
+                "name": "Test Strategy Game",
+                "category_code": Product.CategoryCode.BOARD_GAME,
+                "max_quantity": "25",
+                "reorder_threshold_percent": "30",
+                "low_stock_threshold_percent": "12",
+            },
+        )
+
+        # The successful POST redirects to the inventory page.
+        self.assertRedirects(response, reverse("inventory_list"))
+
+        product = Product.objects.get(name="Test Strategy Game")
+        self.assertEqual(product.category_code, Product.CategoryCode.BOARD_GAME)
+        self.assertEqual(product.max_quantity, 25)
+        self.assertEqual(product.reorder_threshold_percent, Decimal("0.30"))
+        self.assertEqual(product.low_stock_threshold_percent, Decimal("0.12"))
+
+        # A new product should start with a zero-quantity inventory record.
+        inventory = Inventory.objects.get(product=product)
+        self.assertEqual(inventory.quantity_on_hand, 0)
+
+    def test_delete_product_removes_product_and_inventory(self):
+        # Create a product and its associated inventory record.
+        product = Product.objects.create(
+            name="Test Miniature",
+            category_code=Product.CategoryCode.MINIATURE,
+            max_quantity=15,
+        )
+        Inventory.objects.create(product=product, quantity_on_hand=3)
+
+        # Confirm deletion through the deletion view.
+        response = self.client.post(
+            reverse("delete_product", args=[product.product_id])
+        )
+
+        # The successful POST redirects to the inventory page.
+        self.assertRedirects(response, reverse("inventory_list"))
+        self.assertFalse(Product.objects.filter(pk=product.pk).exists())
+        self.assertFalse(Inventory.objects.filter(product_id=product.pk).exists())
 
 
 class RecordTransactionTests(TestCase):
