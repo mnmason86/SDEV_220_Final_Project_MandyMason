@@ -147,7 +147,7 @@ class TransactionItem(models.Model):
     # The product on this transaction line.
     product = models.ForeignKey(
         Product,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name="transaction_items",
     )
 

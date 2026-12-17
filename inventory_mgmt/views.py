@@ -30,6 +30,8 @@ def home(request):
         {
             "low_stock_items": low_stock_items,
             "reorder_items": reorder_items,
+            "low_stock_count": len(low_stock_items),
+            "reorder_count": len(reorder_items),
         },
     )
 

@@ -1,0 +1,31 @@
+transaction_type,transaction_date,product_name,category_code,quantity
+P,2026-11-18,Monopoly,BDG,2
+P,2026-11-21,UNO,CDG,3
+P,2026-11-25,Warhammer,MIN,5
+P,2026-11-29,Starry Night,PUZ,1
+P,2026-12-02,Red,PNT,4
+P,2026-12-05,Brushes,PAC,3
+P,2026-12-08,Yahtzee,OTG,2
+P,2026-12-10,Clank,BDG,1
+P,2026-12-12,Green,PNT,1
+P,2026-12-14,Thinner,PAC,2
+S,2026-11-19,Azul,BDG,2
+S,2026-11-22,Phase 10,CDG,1
+S,2026-11-24,Farkle,OTG,2
+S,2026-11-27,Coca-Cola Mural,PUZ,1
+S,2026-11-30,D&D,MIN,7
+S,2026-12-01,Blue,PNT,3
+S,2026-12-03,Storage,PAC,2
+S,2026-12-04,Monopoly,BDG,3
+S,2026-12-06,UNO,CDG,2
+S,2026-12-07,Yahtzee,OTG,1
+S,2026-12-09,Warhammer,MIN,4
+S,2026-12-11,Red,PNT,2
+S,2026-12-12,Clank,BDG,1
+S,2026-12-13,Brushes,PAC,2
+S,2026-12-14,Sea Creatures,PUZ,1
+S,2026-12-15,Green,PNT,2
+S,2026-12-16,Digging for Dinos,OTG,1
+S,2026-12-16,Black,PNT,3
+S,2026-12-16,Gundam,MIN,6
+S,2026-12-16,Thinner,PAC,1

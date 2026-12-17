@@ -9,7 +9,7 @@ Inventory and reorder assistant
 The Game Preserve (Indianapolis)
 
 #### What the System Does:
-Track products and quantities, flag low stock, and record stock changes.
+Track products, quantities, and transactions, flag low stock, and record stock changes.
 
 #### Possible Features:
 •	Add, edit, and remove products.
