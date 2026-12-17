@@ -68,7 +68,7 @@ December 2026
 
 ## 1. Open the project directory
 
-Open a terminal and change to the directory containing `manage.py`:
+After cloning this repository, open a terminal and change to the directory containing `manage.py`:
 
 ```bash
 cd path/to/SDEV_220_Final_Project_MandyMason
