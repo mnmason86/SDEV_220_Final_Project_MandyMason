@@ -83,7 +83,8 @@ Activate the project’s virtual environment before running Django commands.
 **macOS / Linux:**
 
 ```bash
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
 **Windows PowerShell:**
