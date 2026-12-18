@@ -66,9 +66,9 @@ I am responsible for all areas of the project, including system design, Python i
 Project setup and CSV data import guide  
 December 2026
 
-### Requirements
+## Requirements
 
-This project requires Python3.10 or newer
+This project requires Python 3.10 or newer. It uses Django 5.2 and SQLite, so no separate database server is required.
 
 ## 1. Open the project directory
 
@@ -78,13 +78,19 @@ After cloning this repository, open a terminal and change to the directory conta
 cd path/to/SDEV_220_Final_Project_MandyMason
 ```
 
-The CSV files should be accessible from this directory, or you should provide their paths when running the import commands.
+The included `products_inventory.csv` and `sample_transactions.csv` are already in the project root beside `manage.py`. You can also provide a full path to another CSV file.
 
 ## 2. Activate the virtual environment
 
 Activate the project’s virtual environment before running Django commands.
 
 **macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+The repository may contain a virtual environment named `venv`. If you have not created it yet, create one and activate it instead:
 
 ```bash
 python3 -m venv .venv
@@ -94,15 +100,29 @@ source .venv/bin/activate
 **Windows PowerShell:**
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-Your prompt should indicate that the virtual environment is active. Use `python -m pip show django` to confirm Django is installed in the active environment.
+Your prompt should indicate the virtual environment is active. Confirm the active Python interpreter and Django installation:
 
-## 3. Install Dependencies
+```bash
+python -m pip show django
+python manage.py check
+```
+
+## 3. Install dependencies
+
+Install Django and the project dependencies into the active virtual environment:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+To upgrade an existing environment, run the following only if necessary:
+
+```bash
+python -m pip install --upgrade -r requirements.txt
 ```
 
 ## 4. Apply database migrations
@@ -114,7 +134,11 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-`makemigrations` creates migration files from model changes. `migrate` applies pending migrations to the configured database. Usually, after the first setup, rerun `makemigrations` only when models change; rerun `migrate` whenever a new migration is created.
+`makemigrations` creates migration files from model changes. `migrate` applies pending migrations to the SQLite database configured in `finalproject/settings.py`.
+
+- After the first setup, rerun `makemigrations` only when models change.
+- Rerun `migrate` whenever a new migration is created.
+- The development database is stored at `db.sqlite3` in the project root.
 
 ## 5. Populate products and starting inventory
 
@@ -136,7 +160,21 @@ If the file is elsewhere, provide its path, for example:
 python manage.py import_products /path/to/products_inventory.csv
 ```
 
-The command creates each product and its initial inventory record. The `Product.save()` method generates each formatted product ID. The importer described for this project skips products already present by name, so it is safe to check for existing records before deciding whether to rerun it; verify the command’s behavior in your local code if it was modified.
+The command creates each product and its initial inventory record. `Product.save()` generates a formatted product ID using the category code and a random suffix.
+
+The importer skips products that already exist by name. If a product already exists, its inventory and product settings are not changed. A rerun can therefore add only missing products.
+
+Valid category codes are:
+
+```text
+BDG - Board Game
+CDG - Card Game
+OTG - Other Game
+PUZ - Puzzle
+MIN - Miniature
+PNT - Paint
+PAC - Painting Accessory
+```
 
 ## 6. Populate sample purchases and sales
 
@@ -154,7 +192,21 @@ python manage.py import_transactions /path/to/sample_transactions.csv
 
 This command calls `record_transaction()` for each row, creating transaction and transaction-item records and updating inventory. The sample CSV has 10 purchases and 20 sales.
 
-> **Important:** Run the transaction import only once against a freshly populated database. The importer creates new transactions each time it runs; rerunning it will create duplicate transaction records and apply the stock changes again. The command is atomic, so a validation failure (such as insufficient stock or exceeding a product’s maximum) should roll back the import. If it reports an error, correct the CSV or reset the development database before retrying, rather than blindly running the import again.
+> **Important:** Run the transaction import only once against a freshly populated database. The importer creates new transactions each time it runs; rerunning it will create duplicate transaction records and apply the stock changes again.
+
+The transaction CSV uses `P` for purchases and `S` for sales. Transaction dates must use ISO format (`YYYY-MM-DD`). Product names and category codes must match records created by `import_products`.
+
+The import is atomic. If a row fails validation—such as insufficient stock or a purchase exceeding the product maximum—the entire file import is rolled back. Correct the CSV or reset the development database before retrying; do not repeatedly rerun an import that has reported an error.
+
+To reset the sample database completely, back up or remove `db.sqlite3`, then rerun migrations and both imports:
+
+```bash
+python manage.py migrate
+python manage.py import_products products_inventory.csv
+python manage.py import_transactions sample_transactions.csv
+```
+
+Do not delete `db.sqlite3` while the development server is running.
 
 ## 7. Start the development server
 
@@ -169,6 +221,16 @@ http://127.0.0.1:8000/
 ```
 
 Keep the terminal open while using the site. Stop the server with `Ctrl+C`.
+
+From the home page, use the navigation bar to open the inventory list, transaction history, and transaction-entry form. Products can be added, edited, and deleted from the inventory pages.
+
+To access Django's built-in administration interface, create an administrator account in a separate terminal while the virtual environment is active:
+
+```bash
+python manage.py createsuperuser
+```
+
+Then open `http://127.0.0.1:8000/admin/` and sign in with the account you created.
 
 ## 8. Run unit tests
 
