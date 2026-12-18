@@ -66,6 +66,10 @@ I am responsible for all areas of the project, including system design, Python i
 Project setup and CSV data import guide  
 December 2026
 
+### Requirements
+
+This project requires Python3.10 or newer
+
 ## 1. Open the project directory
 
 After cloning this repository, open a terminal and change to the directory containing `manage.py`:
@@ -95,7 +99,13 @@ source .venv/bin/activate
 
 Your prompt should indicate that the virtual environment is active. Use `python -m pip show django` to confirm Django is installed in the active environment.
 
-## 3. Apply database migrations
+## 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## 4. Apply database migrations
 
 Run these commands from the directory containing `manage.py`:
 
@@ -106,7 +116,7 @@ python manage.py migrate
 
 `makemigrations` creates migration files from model changes. `migrate` applies pending migrations to the configured database. Usually, after the first setup, rerun `makemigrations` only when models change; rerun `migrate` whenever a new migration is created.
 
-## 4. Populate products and starting inventory
+## 5. Populate products and starting inventory
 
 Place `products_inventory.csv` in the project root (beside `manage.py`), or note its full path. The CSV should contain these columns:
 
@@ -128,7 +138,7 @@ python manage.py import_products /path/to/products_inventory.csv
 
 The command creates each product and its initial inventory record. The `Product.save()` method generates each formatted product ID. The importer described for this project skips products already present by name, so it is safe to check for existing records before deciding whether to rerun it; verify the command’s behavior in your local code if it was modified.
 
-## 5. Populate sample purchases and sales
+## 6. Populate sample purchases and sales
 
 After products and their inventory rows are loaded, import the sample transactions:
 
@@ -146,7 +156,7 @@ This command calls `record_transaction()` for each row, creating transaction and
 
 > **Important:** Run the transaction import only once against a freshly populated database. The importer creates new transactions each time it runs; rerunning it will create duplicate transaction records and apply the stock changes again. The command is atomic, so a validation failure (such as insufficient stock or exceeding a product’s maximum) should roll back the import. If it reports an error, correct the CSV or reset the development database before retrying, rather than blindly running the import again.
 
-## 6. Start the development server
+## 7. Start the development server
 
 ```bash
 python manage.py runserver
@@ -160,7 +170,7 @@ http://127.0.0.1:8000/
 
 Keep the terminal open while using the site. Stop the server with `Ctrl+C`.
 
-## 7. Run unit tests
+## 8. Run unit tests
 
 To run tests for the inventory app:
 
@@ -176,7 +186,7 @@ python manage.py test
 
 Django uses a separate temporary test database and does not import the sample CSV data into it automatically.
 
-## 8. Typical first-time setup sequence
+## 9. Typical first-time setup sequence
 
 From the project root, with the virtual environment active:
 
